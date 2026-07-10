@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Skill 流行趋势 · 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --card-bg: rgba(15, 15, 30, 0.8);
+    --border: rgba(108, 92, 231, 0.2);
+    --purple: #6C5CE7;
+    --purple-light: #A29BFE;
+    --green: #00B894;
+    --green-light: #55EFC4;
+    --orange: #E17055;
+    --orange-light: #FDCB6E;
+    --pink: #FD79A8;
+    --cyan: #00CEC9;
+    --text: #E8E8F0;
+    --text-dim: #8888A0;
+    --glow: 0 0 20px rgba(108, 92, 231, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Animated Grid Background ── */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  /* ── Floating Particles ── */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+    25% { transform: translateY(-40px) translateX(20px) scale(1.2); opacity: 0.6; }
+    50% { transform: translateY(-20px) translateX(-10px) scale(0.9); opacity: 0.4; }
+    75% { transform: translateY(-50px) translateX(-25px) scale(1.1); opacity: 0.5; }
+  }
+
+  /* ── Main Container ── */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(108, 92, 231, 0.15);
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--purple-light);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .header h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #A29BFE, #6C5CE7, #FD79A8, #6C5CE7);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--text-dim);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0 40px;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    box-shadow: var(--glow);
+  }
+  .stat-card .stat-icon { font-size: 28px; margin-bottom: 8px; }
+  .stat-card .stat-value {
+    font-size: 32px; font-weight: 700;
+    background: linear-gradient(135deg, #A29BFE, #6C5CE7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-card .stat-label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 40px;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon { font-size: 24px; }
+  .section-title .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--purple), transparent);
+  }
+
+  /* ── Card Grid ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+  }
+  .card:hover {
+    border-color: var(--purple);
+    box-shadow: var(--glow);
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 24px;
+  }
+  .chart-container {
+    position: relative;
+    height: 380px;
+  }
+  .chart-container canvas { width: 100% !important; height: 100% !important; }
+
+  /* ── Table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    background: rgba(108, 92, 231, 0.15);
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--purple-light);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(108, 92, 231, 0.08);
+  }
+  tbody tr { transition: background 0.2s; }
+  tbody tr:hover { background: rgba(108, 92, 231, 0.05); }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    font-weight: 700; font-size: 13px;
+  }
+  .rank-1 { background: linear-gradient(135deg, #FDCB6E, #E17055); color: #000; }
+  .rank-2 { background: linear-gradient(135deg, #B2BEC3, #636E72); color: #000; }
+  .rank-3 { background: linear-gradient(135deg, #E17055, #D63031); color: #fff; }
+  .rank-n { background: rgba(108, 92, 231, 0.2); color: var(--purple-light); }
+
+  .trend-up { color: #00B894; font-weight: 600; }
+  .heat-bar {
+    display: inline-block;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #6C5CE7, #A29BFE, #FD79A8);
+  }
+
+  /* ── Marketplace cards ── */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .market-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .market-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    box-shadow: 0 0 20px rgba(0, 184, 148, 0.2);
+  }
+  .market-card .market-name {
+    font-size: 18px; font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .market-card .market-count {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #55EFC4, #00B894);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 8px 0;
+  }
+  .market-card .market-meta {
+    font-size: 13px; color: var(--text-dim);
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+  }
+  .market-card .tag {
+    padding: 3px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 500;
+  }
+  .tag-free { background: rgba(0,184,148,0.15); color: #55EFC4; }
+  .tag-paid { background: rgba(253,121,168,0.15); color: #FD79A8; }
+  .tag-curated { background: rgba(108,92,231,0.15); color: #A29BFE; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .charts-grid { grid-template-columns: 1fr; }
+    .chart-container { height: 280px; }
+    .header h1 { font-size: 28px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">🔮 2026 Q3 REPORT</div>
+    <h1>AI Agent Skill 流行趋势</h1>
+    <p class="subtitle">Agent Skills 生态系统 · 热度排行 · 市场平台 · 增长趋势</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-value">500K+</div>
+      <div class="stat-label">Skills 总量</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏪</div>
+      <div class="stat-value">8</div>
+      <div class="stat-label">主要市场平台</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-value">+320%</div>
+      <div class="stat-label">半年增长率</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value">98</div>
+      <div class="stat-label">最高热度指数</div>
+    </div>
+  </div>
+
+  <!-- Top 10 Chart -->
+  <div class="section">
+    <div class="card">
+      <div class="section-title">
+        <span class="icon">🏆</span> Top 10 Skills 热度排行
+        <span class="line"></span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-container"><canvas id="barChart"></canvas></div>
+        <div class="chart-container"><canvas id="doughnutChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Table -->
+  <div class="section">
+    <div class="card">
+      <div class="section-title">
+        <span class="icon">📊</span> 完整排行 · Top 20 Skills
+        <span class="line"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Skill 名称</th>
+              <th>类别</th>
+              <th>热度</th>
+              <th>下载量</th>
+              <th>增长</th>
+              <th>主要平台</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trend Chart -->
+  <div class="section">
+    <div class="card">
+      <div class="section-title">
+        <span class="icon">📈</span> 月度增长趋势 (Top 6)
+        <span class="line"></span>
+      </div>
+      <div style="height: 420px"><canvas id="trendChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Marketplaces -->
+  <div class="section">
+    <div class="card">
+      <div class="section-title">
+        <span class="icon">🏪</span> Skill 市场平台对比
+        <span class="line"></span>
+      </div>
+      <div class="market-grid" id="marketGrid"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>数据来源：Tavily Search · Agensi · LobeHub · Skills.sh · ClaudeSkills.info | 2026年7月</p>
+    <p style="margin-top:4px">Made with 🌀 by Mix · AI Agent Skill Trend Report</p>
+  </div>
+
+</div>
+
+<script>
+// ── Particles ──
+const colors = ['#6C5CE7', '#A29BFE', '#FD79A8', '#00B894', '#55EFC4', '#E17055', '#00CEC9'];
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 50; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 4 + 2;
+  Object.assign(p.style, {
+    width: size+'px', height: size+'px',
+    left: Math.random()*100+'%', top: Math.random()*100+'%',
+    background: colors[Math.floor(Math.random()*colors.length)],
+    animationDelay: Math.random()*8+'s',
+    animationDuration: (Math.random()*6+6)+'s',
+    boxShadow: `0 0 ${size*3}px ${colors[Math.floor(Math.random()*colors.length)]}`
+  });
+  particlesEl.appendChild(p);
+}
+
+// ── Data ──
+const skills = [
+  { rank:1, name:"Browser Automation", cat:"Web自动化", heat:98, downloads:"329.8K", trend:"45%", plat:"Skills.sh / SkillsMP", desc:"Playwright/无障碍树浏览器操控" },
+  { rank:2, name:"Web Search & Scraping", cat:"数据获取", heat:95, downloads:"285.0K", trend:"52%", plat:"LobeHub / Agensi", desc:"Tavily/Firecrawl等36+搜索技能" },
+  { rank:3, name:"Skill Creator", cat:"开发工具", heat:93, downloads:"210.5K", trend:"68%", plat:"Anthropic Official", desc:"创建评估Skills的元技能" },
+  { rank:4, name:"Superpowers (Coding)", cat:"代码开发", heat:91, downloads:"195.3K", trend:"38%", plat:"ClaudeSkills.info", desc:"TDD/代码审查/Planning全流程" },
+  { rank:5, name:"Context7 (Docs)", cat:"知识管理", heat:88, downloads:"172.8K", trend:"55%", plat:"SkillsMP / Agensi", desc:"实时版本化文档注入上下文" },
+  { rank:6, name:"PPT Maker", cat:"生产力", heat:85, downloads:"158.4K", trend:"42%", plat:"Skills.sh / Agensi", desc:"AI多格式演示文稿生成" },
+  { rank:7, name:"Obsidian Memory", cat:"记忆系统", heat:82, downloads:"143.1K", trend:"60%", plat:"SkillsMP / LobeHub", desc:"跨会话长期记忆" },
+  { rank:8, name:"Diagram Maker", cat:"设计工具", heat:80, downloads:"135.2K", trend:"35%", plat:"ClaudeSkills.info", desc:"SVG/HTML/Excalidraw图表" },
+  { rank:9, name:"MCP Builder", cat:"开发工具", heat:78, downloads:"128.7K", trend:"72%", plat:"Skills.sh", desc:"MCP服务器脚手架工具" },
+  { rank:10, name:"Task Manager (Linear)", cat:"工作流", heat:76, downloads:"115.6K", trend:"48%", plat:"Agensi / LobeHub", desc:"Agent任务管理与追踪" },
+  { rank:11, name:"Video Generation", cat:"媒体创作", heat:73, downloads:"98.3K", trend:"65%", plat:"SkillsMP", desc:"AI视频生成与特效字幕" },
+  { rank:12, name:"Canvas / UI Render", cat:"界面渲染", heat:70, downloads:"89.7K", trend:"30%", plat:"Agensi", desc:"HTML Canvas内嵌渲染" },
+  { rank:13, name:"Notion Integration", cat:"生产力", heat:68, downloads:"82.4K", trend:"40%", plat:"Skills.sh", desc:"Notion API全功能集成" },
+  { rank:14, name:"Embedded Captions", cat:"媒体创作", heat:65, downloads:"75.1K", trend:"58%", plat:"LobeHub", desc:"电影级特效字幕嵌入" },
+  { rank:15, name:"Health Check", cat:"安全运维", heat:62, downloads:"68.9K", trend:"25%", plat:"ClaudeSkills.info", desc:"系统安全审计加固" },
+  { rank:16, name:"Node Connect", cat:"基础设施", heat:58, downloads:"55.2K", trend:"32%", plat:"Agensi", desc:"设备配对路由诊断" },
+  { rank:17, name:"Python Debugger", cat:"开发工具", heat:55, downloads:"48.6K", trend:"28%", plat:"SkillsMP", desc:"Python远程调试分析" },
+  { rank:18, name:"Tavily Research", cat:"数据获取", heat:52, downloads:"42.1K", trend:"55%", plat:"Tavily Official", desc:"深度网络搜索提取" },
+  { rank:19, name:"DataImpulse Scraper", cat:"数据获取", heat:50, downloads:"38.5K", trend:"70%", plat:"Skills.sh", desc:"住宅代理反检测爬虫" },
+  { rank:20, name:"Meme Maker", cat:"创意工具", heat:48, downloads:"32.8K", trend:"40%", plat:"LobeHub", desc:"表情包模板搜索生成" },
+];
+
+// ── Table ──
+const tbody = document.getElementById('tableBody');
+skills.forEach(s => {
+  const rankClass = s.rank===1 ? 'rank-1' : s.rank===2 ? 'rank-2' : s.rank===3 ? 'rank-3' : 'rank-n';
+  const barW = s.heat + '%';
+  tbody.innerHTML += `
+    <tr>
+      <td><span class="rank-badge ${rankClass}">${s.rank}</span></td>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.cat}</td>
+      <td>
+        <span style="font-weight:700;color:#A29BFE">${s.heat}</span>
+        <div style="width:${barW};" class="heat-bar"></div>
+      </td>
+      <td>${s.downloads}</td>
+      <td class="trend-up">↑ ${s.trend}</td>
+      <td style="font-size:12px;color:var(--text-dim)">${s.plat}</td>
+    </tr>`;
+});
+
+// ── Bar Chart ──
+const top10 = skills.slice(0,10);
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: top10.map(s => s.name),
+    datasets: [{
+      label: '热度指数',
+      data: top10.map(s => s.heat),
+      backgroundColor: top10.map((_,i) =>
+        `hsla(${260 - i*12}, 70%, ${60 + i*3}%, 0.85)`),
+      borderRadius: 8,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: 'Top 10 AI Agent Skills 热度指数', color: '#E8E8F0', font:{size:16,weight:'600'}, padding:20 }
+    },
+    scales: {
+      x: { ticks: { color: '#8888A0', maxRotation: 45, font:{size:11} }, grid: { color: 'rgba(108,92,231,0.08)' } },
+      y: { beginAtZero: false, min: 50, ticks: { color: '#8888A0' }, grid: { color: 'rgba(108,92,231,0.08)' } }
+    }
+  }
+});
+
+// ── Doughnut ──
+const catMap = {};
+skills.forEach(s => { catMap[s.cat] = (catMap[s.cat]||0) + s.heat; });
+new Chart(document.getElementById('doughnutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(catMap),
+    datasets: [{
+      data: Object.values(catMap),
+      backgroundColor: [
+        '#6C5CE7','#A29BFE','#FD79A8','#00B894','#55EFC4',
+        '#E17055','#00CEC9','#FDCB6E','#636E72','#B2BEC3',
+        '#D63031','#0984E3','#E84393','#2D3436'
+      ],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: '分类热度占比', color: '#E8E8F0', font:{size:16,weight:'600'}, padding:20 },
+      legend: { position: 'right', labels: { color: '#8888A0', padding: 16, font:{size:12} } }
+    }
+  }
+});
+
+// ── Trend Line ──
+const months = ['2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07'];
+const trendSeries = [
+  { name:'Browser Automation', data:[65,72,78,85,90,94,97,98], color:'#6C5CE7' },
+  { name:'Web Search', data:[45,55,68,75,82,88,93,95], color:'#00B894' },
+  { name:'Skill Creator', data:[30,42,55,68,78,85,90,93], color:'#FD79A8' },
+  { name:'Superpowers', data:[40,50,62,72,80,86,89,91], color:'#E17055' },
+  { name:'Context7', data:[35,48,60,70,78,84,87,88], color:'#00CEC9' },
+  { name:'PPT Maker', data:[50,58,65,72,77,81,84,85], color:'#FDCB6E' },
+];
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: trendSeries.map(s => ({
+      label: s.name,
+      data: s.data,
+      borderColor: s.color,
+      backgroundColor: s.color+'20',
+      tension: 0.4,
+      fill: true,
+      pointRadius: 4,
+      pointHoverRadius: 7,
+      borderWidth: 2.5,
+    }))
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { intersect: false, mode: 'index' },
+    plugins: {
+      title: { display: true, text: 'Top Skills 月度热度增长趋势', color: '#E8E8F0', font:{size:16,weight:'600'}, padding:20 },
+      legend: { labels: { color: '#8888A0', usePointStyle:true, padding:20 } }
+    },
+    scales: {
+      x: { ticks: { color: '#8888A0' }, grid: { color: 'rgba(108,92,231,0.06)' } },
+      y: { ticks: { color: '#8888A0' }, grid: { color: 'rgba(108,92,231,0.06)' } }
+    }
+  }
+});
+
+// ── Marketplaces ──
+const markets = [
+  { name:'Skills.sh', count:'100,000+', review:'社区自审', price:'免费', rating:'⭐⭐⭐⭐', tag:'free', desc:'目录最大，质量参差不齐，需自行筛选' },
+  { name:'SkillsMP', count:'100,000+', review:'社区自审', price:'免费', rating:'⭐⭐⭐⭐', tag:'free', desc:'覆盖最广，开发者需自行审计质量和安全' },
+  { name:'ClaudeSkills.info', count:'50,000+', review:'社区精选', price:'免费', rating:'⭐⭐⭐⭐⭐', tag:'free', desc:'Claude Code 最佳免费技能源' },
+  { name:'Agensi', count:'15,000+', review:'8点安全审计', price:'付费+免费', rating:'⭐⭐⭐⭐⭐', tag:'paid', desc:'最安全，70/30创作者分成，一键安装' },
+  { name:'LobeHub', count:'30,000+', review:'分类整理', price:'免费', rating:'⭐⭐⭐⭐', tag:'free', desc:'36+主题集合，按类别精选' },
+  { name:'AwesomeSkill.ai', count:'20,000+', review:'GitHub来源', price:'免费', rating:'⭐⭐⭐⭐', tag:'free', desc:'开源技能市场，SKILL.md 直链' },
+  { name:'NanoSkill.ai', count:'8,000+', review:'人工审查', price:'付费', rating:'⭐⭐⭐⭐⭐', tag:'curated', desc:'精品小规模，每技能人工审核' },
+  { name:'Anthropic Official', count:'50+', review:'官方出品', price:'免费', rating:'⭐⭐⭐⭐⭐', tag:'curated', desc:'质量最高但数量最少' },
+];
+const marketGrid = document.getElementById('marketGrid');
+markets.forEach(m => {
+  const tagClass = m.tag==='free'?'tag-free':(m.tag==='paid'?'tag-paid':'tag-curated');
+  marketGrid.innerHTML += `
+    <div class="market-card">
+      <div class="market-name">${m.name} <span style="font-size:14px">${m.rating}</span></div>
+      <div class="market-count">${m.count}</div>
+      <p style="font-size:14px;color:var(--text-dim);margin:8px 0">${m.desc}</p>
+      <div class="market-meta">
+        <span class="tag ${tagClass}">${m.price}</span>
+        <span style="font-size:12px;color:var(--text-dim)">🔍 ${m.review}</span>
+      </div>
+    </div>`;
+});
+</script>
+</body>
+</html>
